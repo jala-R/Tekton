@@ -1,0 +1,16 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata: 
+  name: git-pull-private
+spec:
+  steps:
+    - name: ubuntu-example
+      image: alpine/git:2.40.1
+      script: |
+        #!/bin/sh
+        echo "cloning git repo"
+        git clone https://github.com/jala-R/VideoCreatorGUI.git
+        cd VideoCreatorGUI
+        ls
+        echo "done"
+

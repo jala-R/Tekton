@@ -1,0 +1,27 @@
+apiVersion: tekton.dev/v1beta1
+kind: Pipeline
+metadata:
+  name: result-pipeline1
+spec:
+  params:
+    - name: text-to-print
+      type: string
+      description: Path to context
+      default: "$(tasks.task-suffix.results.final-message)"
+  tasks:
+    - name: text-transformation
+      displayName: text-transform
+      taskRef:
+        name: task-suffix
+      params:
+        - name: message
+          value: hello from pipeline
+    - name: print-param
+      displayName: printing
+      taskRef:
+        name: greeting-task
+      params:
+        - name: greetWord
+          value: "$(tasks.text-transformation.results.final-message.path)"
+    
+

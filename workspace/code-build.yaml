@@ -1,0 +1,25 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: build-task
+spec:
+  workspaces:
+    - name: code-folder1
+      description: this is where the code is present
+      mountPath: /custom/path/relative/to/root
+  steps:
+    - name: build-code
+      image: ubuntu
+      script: |
+        #!/bin/sh
+        echo "listing workspace"
+        ls "$(workspaces.code-folder1.path)/project1"
+    #     echo "pulling code"
+    #     echo "code file1" > "$(workspaces.code-folder.path)/project1/main.go" 
+    # - name: code-lint
+    #   image: ubuntu
+    #   script: |
+    #     #!/bin/bash
+    #     file="$(workspaces.code-folder.path)/project1/main.go"
+    #     text_to_append="file linting"
+    #     echo "$text_to_append" >> "$file"

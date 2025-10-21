@@ -1,0 +1,14 @@
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+metadata: 
+  name: code-build-pipeline-run1
+spec:
+  workspaces:
+    - name: code-dir # must match workspace name in Task
+      persistentVolumeClaim:
+        claimName: my-pvc-temp
+
+  pipelineRef:
+    name: code-builder-pipeline
+
+

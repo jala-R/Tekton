@@ -1,0 +1,25 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: git-pull-task
+spec:
+  workspaces:
+    - name: code-folder
+      description: this is where the code will stored
+      mountPath: /custom/path/relative/to/root
+  steps:
+    - name: code-pull
+      image: ubuntu
+      script: |
+        #!/bin/sh
+        echo "creating folder"
+        mkdir -p "$(workspaces.code-folder.path)/project1"
+        echo "pulling code"
+        echo "code file1" > "$(workspaces.code-folder.path)/project1/main.go" 
+    - name: code-lint
+      image: ubuntu
+      script: |
+        #!/bin/bash
+        file="$(workspaces.code-folder.path)/project1/main.go"
+        text_to_append="code linted"
+        echo "$text_to_append" >> "$file"

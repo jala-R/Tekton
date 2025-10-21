@@ -1,0 +1,11 @@
+apiVersion: tekton.dev/v1beta1
+kind: TaskRun
+metadata:
+  name: greeting-manual-taskrun
+spec:
+  params:
+    - name: greetWord
+      value: Tekton 
+
+  taskRef:
+    name: greeting-task

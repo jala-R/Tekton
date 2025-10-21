@@ -1,0 +1,21 @@
+apiVersion: tekton.dev/v1beta1
+kind: Pipeline
+metadata:
+  name: code-builder-pipeline
+spec:
+  workspaces:
+    - name: code-dir
+  tasks:
+    - name: pull-code
+      taskRef:
+        name: git-pull-task
+      workspaces:
+        - name: code-folder
+          workspace: code-dir
+    - name: build-the-image
+      taskRef:
+        name: build-task
+      workspaces:
+        - name: code-folder1
+          workspace: code-dir
+

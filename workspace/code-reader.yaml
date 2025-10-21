@@ -1,0 +1,18 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata: 
+  name: code-reader
+spec:
+  workspaces:
+    - name: codespace
+      description: where the code lies
+      mountPath: /custom/path/relative/to/root
+  steps:
+    - name: print-the-code
+      image: ubuntu
+      script: |
+        #!/bin/sh
+        echo "listing filess"
+        ls  "$(workspaces.codespace.path)"
+        echo "reading file"
+        cat "$(workspaces.codespace.path)/main.go"

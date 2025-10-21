@@ -1,0 +1,10 @@
+apiVersion: tekton.dev/v1beta1
+kind: TaskRun
+metadata:
+  name: gretting-result-taskrun
+spec:
+  params:
+    - name: message
+      value: "how ru fuckersss!"
+  taskRef:
+    name: task-suffix

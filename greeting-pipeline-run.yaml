@@ -1,0 +1,9 @@
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+metadata:
+  name: gretting-manual-pipelinerun
+spec:
+  pipelineRef:
+    name: greeting-pipeline
+
+

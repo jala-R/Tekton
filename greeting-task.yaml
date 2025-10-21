@@ -1,0 +1,16 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata:
+  name: greeting-task
+spec:
+  params:
+    - name: greetWord
+      type: string
+      description: who cares
+      default: world
+  steps:
+    - name: greet
+      image: ubuntu
+      script: |
+        #!/bin/sh
+        echo "Hello $(params.greetWord), how ru!"      

@@ -1,0 +1,10 @@
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+metadata:
+  name: results-pipe-run3
+spec:
+  pipelineRef:
+    name: result-pipeline1
+  params:
+    - name: text-to-print
+      value: "how u doin??"

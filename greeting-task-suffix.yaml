@@ -1,0 +1,53 @@
+apiVersion: tekton.dev/v1beta1
+kind: Task
+metadata: 
+  name: task-suffix
+spec:
+  params:
+    - name: message
+      type: string
+      description: some message in lowercase
+      default: hello world
+  results:
+    - name: upperCaseMsg
+      description: param in upper case
+    - name: final-message
+      description: messagw with previous and timestamp
+  steps:
+    - name: convert-to-uppercase
+      image: ubuntu
+      script: |
+        #!/bin/bash
+        original_string="$(params.message)"
+        trimmed_string=$(echo -n "$original_string" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+        uppercase_string="${trimmed_string^^}"
+        echo "Original string: '$original_string'"
+        echo "Uppercase and trimmed string: '$uppercase_string'" 
+        echo "$uppercase_string" > "$(results.upperCaseMsg.path)"
+        echo "stored in results" 
+    - name: add-suffix-tmestamp
+      image: ubuntu
+      script: |
+        #!/bin/bash
+        input_file="$(results.upperCaseMsg.path)"
+        if [ ! -f "$input_file" ] || [ ! -r "$input_file" ]; then
+            echo "Error: Input file '$input_file' not found or is not readable."
+            exit 1
+        fi
+        file_content=$(<"$input_file")
+        timestamp=$(date +"%Y-%m-%d %T")
+        new_content="${file_content} ${timestamp}"
+        echo "$new_content" > "$(results.final-message.path)"
+        echo "$new_content"
+        echo "stored in results"
+    - name: output
+      image: ubuntu
+      script: |
+        FILENAME="$(results.final-message.path)"
+        cat "$FILENAME"
+
+
+
+
+        
+
